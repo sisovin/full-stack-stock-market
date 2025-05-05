@@ -5,11 +5,13 @@ import { AppComponent } from './app.component';
 import { AuthService } from './services/auth.service';
 import { AuthGuard } from './guards/auth.guard';
 import { MarketSummaryComponent } from './components/market-summary/market-summary.component';
+import { StockCardComponent } from './components/stock-card/stock-card.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    MarketSummaryComponent
+    MarketSummaryComponent,
+    StockCardComponent
   ],
   imports: [
     BrowserModule,
