@@ -1,2 +1,1 @@
-# full-stack-stock-market
-A repository for a full stack stock market application
+This repository is empty. Any task executed on it should be considered a new capability and needs to be created.
