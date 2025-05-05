@@ -121,4 +121,12 @@ export class UsersService {
       throw new BadRequestException('Error removing user');
     }
   }
+
+  async findById(id: number): Promise<User> {
+    const user = await this.userRepository.findOne(id);
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+    return user;
+  }
 }

@@ -4,6 +4,8 @@ import { AuthService } from './auth.service';
 import { RateLimiterGuard } from './rate-limiter.guard';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { CreateUserDto, LoginUserDto } from './dto';
+import { CurrentUser } from './current-user.decorator';
+import { User } from '../users/user.entity';
 
 describe('AuthController', () => {
   let authController: AuthController;
@@ -48,9 +50,8 @@ describe('AuthController', () => {
 
   describe('me', () => {
     it('should call AuthService me method', async () => {
-      const user = { id: '1', email: 'test@example.com', name: 'Test User' };
-      const req = { user };
-      await authController.me(req);
+      const user: User = { id: 1, email: 'test@example.com', name: 'Test User', password: 'password', role: 'user' };
+      await authController.me(user);
       expect(authService.me).toHaveBeenCalledWith(user);
     });
   });

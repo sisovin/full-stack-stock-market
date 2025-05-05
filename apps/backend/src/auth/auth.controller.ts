@@ -3,6 +3,7 @@ import { AuthService } from './auth.service';
 import { RateLimiterGuard } from './rate-limiter.guard';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { CreateUserDto, LoginUserDto } from './dto';
+import { CurrentUser } from './current-user.decorator';
 
 @Controller('auth')
 export class AuthController {
@@ -21,8 +22,8 @@ export class AuthController {
 
   @Get('me')
   @UseGuards(JwtAuthGuard)
-  async me(@Req() req) {
-    return this.authService.me(req.user);
+  async me(@CurrentUser() user: User) {
+    return this.authService.me(user);
   }
 
   @Post('refresh')

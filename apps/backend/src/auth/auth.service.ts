@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from './users.service';
 import { CreateUserDto, LoginUserDto } from './dto';
@@ -37,5 +37,13 @@ export class AuthService {
 
   async logout(refreshToken: string): Promise<void> {
     await this.usersService.invalidateRefreshToken(refreshToken);
+  }
+
+  async validateUserByJwt(payload: any): Promise<User> {
+    const user = await this.usersService.findById(payload.sub);
+    if (!user) {
+      throw new UnauthorizedException();
+    }
+    return user;
   }
 }
