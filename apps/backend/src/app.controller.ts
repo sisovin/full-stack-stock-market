@@ -1,13 +1,17 @@
 import { Controller, Get } from '@nestjs/common';
+import { MarketDataService } from './market-data.service';
 
-@Controller('stocks')
+@Controller('market-data')
 export class AppController {
-  @Get()
-  getStockData() {
-    return [
-      { symbol: 'AAPL', name: 'Apple Inc.', price: 150.25, change: 1.2 },
-      { symbol: 'GOOGL', name: 'Alphabet Inc.', price: 2800.65, change: -15.3 },
-      { symbol: 'AMZN', name: 'Amazon.com Inc.', price: 3400.12, change: 5.6 },
-    ];
+  constructor(private readonly marketDataService: MarketDataService) {}
+
+  @Get('indices')
+  getMarketIndices() {
+    return this.marketDataService.getMarketIndices();
+  }
+
+  @Get('historical')
+  getHistoricalData() {
+    return this.marketDataService.getHistoricalData();
   }
 }

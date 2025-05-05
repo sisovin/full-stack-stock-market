@@ -4,10 +4,12 @@ import { HttpClientModule } from '@angular/common/http';
 import { AppComponent } from './app.component';
 import { AuthService } from './services/auth.service';
 import { AuthGuard } from './guards/auth.guard';
+import { MarketSummaryComponent } from './components/market-summary/market-summary.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    MarketSummaryComponent
   ],
   imports: [
     BrowserModule,
