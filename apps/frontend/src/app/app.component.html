@@ -1,0 +1,12 @@
+<div class="container mx-auto p-4">
+  <h1 class="text-2xl font-bold mb-4">Stock Market</h1>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <app-stock-card
+      *ngFor="let stock of stocks"
+      [symbol]="stock.symbol"
+      [price]="stock.price"
+      [change]="stock.change"
+      [name]="stock.name">
+    </app-stock-card>
+  </div>
+</div>
