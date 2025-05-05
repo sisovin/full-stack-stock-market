@@ -27,9 +27,45 @@ export class AuthService {
     );
   }
 
+  register(email: string, password: string): Observable<User> {
+    return this.http.post<User>('/api/auth/register', { email, password }).pipe(
+      map(user => {
+        localStorage.setItem('token', user.token);
+        this.currentUserSubject.next(user);
+        return user;
+      }),
+      catchError(this.handleError)
+    );
+  }
+
+  refreshToken(): Observable<{ accessToken: string }> {
+    const refreshToken = localStorage.getItem('refreshToken');
+    return this.http.post<{ accessToken: string }>('/api/auth/refresh', { refreshToken }).pipe(
+      map(response => {
+        localStorage.setItem('token', response.accessToken);
+        return response;
+      }),
+      catchError(this.handleError)
+    );
+  }
+
   logout(): void {
-    localStorage.removeItem('token');
-    this.currentUserSubject.next(null);
+    const refreshToken = localStorage.getItem('refreshToken');
+    this.http.post('/api/auth/logout', { refreshToken }).subscribe(() => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('refreshToken');
+      this.currentUserSubject.next(null);
+    });
+  }
+
+  getCurrentUser(): Observable<User> {
+    return this.http.get<User>('/api/auth/me').pipe(
+      map(user => {
+        this.currentUserSubject.next(user);
+        return user;
+      }),
+      catchError(this.handleError)
+    );
   }
 
   private handleError(error: HttpErrorResponse): Observable<never> {
